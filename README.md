@@ -42,3 +42,25 @@ bash ./Duplicate_remover_v5.7.5.sh \
 bash ./Duplicate_remover_v5.7.5.sh --apply --hash-workers 4 --compare-workers 4 --expected-fstype ext4 --expected-source '/dev/nvme0n1p2' "$HOME/Backups"
 
 findmnt --target "$HOME/Backups" --nofsroot -o SOURCE,FSTYPE
+
+
+scan_root="$HOME/Backups"
+
+if fs_type=$(findmnt --noheadings --output FSTYPE --target "$scan_root") &&
+   fs_source=$(findmnt --noheadings --nofsroot --output SOURCE --target "$scan_root"); then
+  bash ./Duplicate_remover_v5.7.5.sh \
+    --apply \
+    --expected-fstype "$fs_type" \
+    --expected-source "$fs_source" \
+    "$scan_root"
+fi
+
+MIT License
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
