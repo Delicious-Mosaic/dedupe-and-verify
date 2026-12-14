@@ -38,3 +38,7 @@ bash ./Duplicate_remover_v5.7.5.sh \
   --expected-fstype cifs \
   --expected-source '//10.10.10.10/workingfolder' \
   '/mnt/truenas-media/'
+
+bash ./Duplicate_remover_v5.7.5.sh --apply --hash-workers 4 --compare-workers 4 --expected-fstype ext4 --expected-source '/dev/nvme0n1p2' "$HOME/Backups"
+
+findmnt --target "$HOME/Backups" --nofsroot -o SOURCE,FSTYPE
